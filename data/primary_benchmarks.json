@@ -1,0 +1,76 @@
+{
+  "I_Caselle_Panero_Provero_hep_lat_0205008v1_Table1": {
+    "source": "hep-lat/0205008v1, p. 7, Table 1",
+    "rows": [
+      {"beta": 0.73107, "inv_Tc": 4, "sigma0_a2": 0.0440, "sigma0_a2_err": 0.0003},
+      {"beta": 0.74603, "inv_Tc": 6, "sigma0_a2": 0.018943, "sigma0_a2_err": 0.000032}
+    ]
+  },
+  "S_Hasenbusch_Pinn_hep_lat_9209013v1_Table2": {
+    "source": "hep-lat/9209013v1, p. 26, Table 2 (type l = large-beta start, type s = small-beta start)",
+    "rows": [
+      {"beta_s": 0.225, "sigma_l": 0.00733, "err_l": 0.00012, "sigma_s": 0.007489, "err_s": 0.000038},
+      {"beta_s": 0.226, "sigma_l": 0.01014, "err_l": 0.00013, "sigma_s": 0.010318, "err_s": 0.000044},
+      {"beta_s": 0.227, "sigma_l": 0.01310, "err_l": 0.00012, "sigma_s": 0.013303, "err_s": 0.000052},
+      {"beta_s": 0.228, "sigma_l": 0.01620, "err_l": 0.00012, "sigma_s": 0.016406, "err_s": 0.000055},
+      {"beta_s": 0.229, "sigma_l": 0.01938, "err_l": 0.00011, "sigma_s": 0.019589, "err_s": 0.000056},
+      {"beta_s": 0.230, "sigma_l": 0.02268, "err_l": 0.00011, "sigma_s": 0.022863, "err_s": 0.000068},
+      {"beta_s": 0.231, "sigma_l": 0.02606, "err_l": 0.00011, "sigma_s": 0.026226, "err_s": 0.000063},
+      {"beta_s": 0.232, "sigma_l": 0.02952, "err_l": 0.00011, "sigma_s": 0.029684, "err_s": 0.000082},
+      {"beta_s": 0.233, "sigma_l": 0.03305, "err_l": 0.00011, "sigma_s": 0.033221, "err_s": 0.000082},
+      {"beta_s": 0.234, "sigma_l": 0.03665, "err_l": 0.00011, "sigma_s": 0.036808, "err_s": 0.000089},
+      {"beta_s": 0.235, "sigma_l": 0.04025, "err_l": 0.00010, "sigma_s": 0.040429, "err_s": 0.000084},
+      {"beta_s": 0.236, "sigma_l": 0.04392, "err_l": 0.00011, "sigma_s": 0.044077, "err_s": 0.000095},
+      {"beta_s": 0.237, "sigma_l": 0.04760, "err_l": 0.00010, "sigma_s": 0.047758, "err_s": 0.000085},
+      {"beta_s": 0.238, "sigma_l": 0.05133, "err_l": 0.00010, "sigma_s": 0.05149,  "err_s": 0.00010},
+      {"beta_s": 0.239, "sigma_l": 0.05509, "err_l": 0.00010, "sigma_s": 0.05524,  "err_s": 0.00010},
+      {"beta_s": 0.240, "sigma_l": 0.05889, "err_l": 0.00010, "sigma_s": 0.05905,  "err_s": 0.00011}
+    ]
+  },
+  "S_Hasenbusch_Pinn_Tables6_7": {
+    "source": "hep-lat/9209013v1, pp. 28-29, Tables 6 and 7 (naive subscript n, improved subscript i)",
+    "rows": [
+      {"beta_s": 0.222, "Fn8": 3.026, "eFn8": 0.012, "Fi8": 2.475, "eFi8": 0.043, "Fn16": 3.688, "eFn16": 0.019, "Fi16": 3.337, "eFi16": 0.040, "Fn32": 4.340, "eFn32": 0.028, "Fi32": 4.272, "eFi32": 0.032, "Fn64": 5.82,  "eFn64": 0.11, "Fi64": 5.82,  "eFi64": 0.11},
+      {"beta_s": 0.223, "Fn8": 3.060, "eFn8": 0.014, "Fi8": 2.589, "eFi8": 0.041, "Fn16": 3.882, "eFn16": 0.024, "Fi16": 3.684, "eFi16": 0.036, "Fn32": 5.706, "eFn32": 0.036, "Fi32": 5.702, "eFi32": 0.037, "Fn64": 12.19, "eFn64": 0.15, "Fi64": 12.19, "eFi64": 0.15},
+      {"beta_s": 0.224, "Fn8": 3.103, "eFn8": 0.016, "Fi8": 2.706, "eFi8": 0.039, "Fn16": 4.200, "eFn16": 0.030, "Fi16": 4.108, "eFi16": 0.036, "Fn32": 7.841, "eFn32": 0.043, "Fi32": 7.841, "eFi32": 0.043, "Fn64": 21.90, "eFn64": 0.17, "Fi64": 21.90, "eFi64": 0.17},
+      {"beta_s": 0.225, "Fn8": 3.156, "eFn8": 0.019, "Fi8": 2.827, "eFi8": 0.039, "Fn16": 4.649, "eFn16": 0.032, "Fi16": 4.614, "eFi16": 0.040, "Fn32": 10.386,"eFn32": 0.048, "Fi32": 10.386,"eFi32": 0.048, "Fn64": 32.78, "eFn64": 0.19, "Fi64": 32.78, "eFi64": 0.19},
+      {"beta_s": 0.226, "Fn8": 3.228, "eFn8": 0.019, "Fi8": 2.964, "eFi8": 0.033, "Fn16": 5.208, "eFn16": 0.035, "Fi16": 5.197, "eFi16": 0.036, "Fn32": 13.179,"eFn32": 0.052, "Fi32": 13.179,"eFi32": 0.052, "Fn64": 44.21, "eFn64": 0.20, "Fi64": 44.21, "eFi64": 0.20},
+      {"beta_s": 0.227, "Fn8": 3.311, "eFn8": 0.020, "Fi8": 3.103, "eFi8": 0.030, "Fn16": 5.849, "eFn16": 0.037, "Fi16": 5.846, "eFi16": 0.037, "Fn32": 16.123,"eFn32": 0.056, "Fi32": 16.123,"eFi32": 0.056, "Fn64": null,  "eFn64": null, "Fi64": null,  "eFi64": null}
+    ]
+  },
+  "Q_Athenodorou_Teper_2007_06422v2_Table1": {
+    "source": "2007.06422v2, p. 34, Table 1",
+    "rows": [
+      {"beta": 5.6924, "Ls": 10, "plaq": 0.5475112, "plaq_err": 0.0000071, "a_sqrt_sigma": 0.3999,  "a_sqrt_sigma_err": 0.0058,  "amG": 0.987,  "amG_err": 0.009},
+      {"beta": 5.80,   "Ls": 12, "plaq": 0.5676412, "plaq_err": 0.0000036, "a_sqrt_sigma": 0.31666, "a_sqrt_sigma_err": 0.00066, "amG": 0.908,  "amG_err": 0.012},
+      {"beta": 5.8941, "Ls": 14, "plaq": 0.5810697, "plaq_err": 0.0000018, "a_sqrt_sigma": 0.26118, "a_sqrt_sigma_err": 0.00037, "amG": 0.7991, "amG_err": 0.0092},
+      {"beta": 5.99,   "Ls": 18, "plaq": 0.5925636, "plaq_err": 0.0000011, "a_sqrt_sigma": 0.21982, "a_sqrt_sigma_err": 0.00077, "amG": 0.7045, "amG_err": 0.0065},
+      {"beta": 6.0625, "Ls": 20, "plaq": 0.6003336, "plaq_err": 0.0000010, "a_sqrt_sigma": 0.19472, "a_sqrt_sigma_err": 0.00054, "amG": 0.6365, "amG_err": 0.0043},
+      {"beta": 6.235,  "Ls": 26, "plaq": 0.6167723, "plaq_err": 0.0000006, "a_sqrt_sigma": 0.15003, "a_sqrt_sigma_err": 0.00030, "amG": 0.4969, "amG_err": 0.0029},
+      {"beta": 6.3380, "Ls": 30, "plaq": 0.6255952, "plaq_err": 0.0000004, "a_sqrt_sigma": 0.12928, "a_sqrt_sigma_err": 0.00027, "amG": 0.4276, "amG_err": 0.0037},
+      {"beta": 6.50,   "Ls": 38, "plaq": 0.6383531, "plaq_err": 0.0000003, "a_sqrt_sigma": 0.10383, "a_sqrt_sigma_err": 0.00024, "amG": 0.3474, "amG_err": 0.0022}
+    ]
+  },
+  "Q_Table3_beta6235": {
+    "source": "2007.06422v2, p. 35, Table 3 (beta=6.235, Lt=26)",
+    "rows": [
+      {"Ls": 18, "two_aEl": 0.674, "two_aEl_err": 0.005, "A1": 0.4773, "A1_err": 0.0053, "E_first": 0.6627, "E_first_err": 0.0050, "E_aligned": 0.742, "E_aligned_err": 0.009, "T2_first": 0.728, "T2_first_err": 0.007},
+      {"Ls": 26, "two_aEl": 1.087, "two_aEl_err": 0.005, "A1": 0.4969, "A1_err": 0.0029, "E_first": 0.7342, "E_first_err": 0.0045, "E_aligned": 0.7342, "E_aligned_err": 0.0045, "T2_first": 0.7374, "T2_first_err": 0.0031},
+      {"Ls": 34, "two_aEl": 1.479, "two_aEl_err": 0.012, "A1": 0.4965, "A1_err": 0.0041, "E_first": 0.7354, "E_first_err": 0.0026, "E_aligned": 0.7354, "E_aligned_err": 0.0026, "T2_first": 0.7439, "T2_first_err": 0.0035}
+    ]
+  },
+  "H_Satzinger_2104_01180v1_Fig1A": {
+    "source": "2104.01180v1, p. 3, Fig. 1A (31 superconducting qubits, 20 star Z-parities on 4x5 open grid + 12 plaquette X-parities on 3x4 dual grid)",
+    "stars_4x5": [
+      [0.98, 0.91, 0.96, 0.94, 0.96],
+      [0.96, 0.93, 0.78, 0.95, 0.96],
+      [0.98, 0.90, 0.81, 0.93, 0.98],
+      [0.98, 0.93, 0.79, 0.95, 0.99]
+    ],
+    "plaquettes_3x4": [
+      [0.98, 0.96, 0.94, 0.94],
+      [0.87, 0.78, 0.86, 0.94],
+      [0.98, 0.81, 0.96, 0.96]
+    ]
+  }
+}

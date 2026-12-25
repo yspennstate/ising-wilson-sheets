@@ -1,0 +1,473 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cD}{\mathcal{D}}
+
+\title{Finite-Depth Corrections, Variational Plane Shifts, and Restricted-Strip Spectrum for Ising Wilson Sheets}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For rectangular Ising lattice gauge Wilson loops in finite free boxes in every dimension $d\ge 3$ with height-independent spatially varying couplings, we prove two-sided bounds on the log expectation relative to the flat sheet through complete degree six with explicit $O(At^8)$ remainder, extending three-dimensional control to $t<1/36$ via transverse-circuit decoding and yielding area-law base $(2d-3)\tanh\beta$. We evaluate the degree-eight slab correction to uniform $O(At^{10})$ when both depths are at least two or total depth is at most three, and prove noncommutativity of the Taylor and area limits in asymmetric slabs at $mnt^8\sim 2(m+n)\log(1/t)$. Under spatial disorder a weighted min-cut problem (requiring exterior cells) captures the shift to sharp uniform order $At^8/\log(1/t)$. On a solvable disordered grid we obtain the exact logistic crossover profile, and for a periodic $W$-pair transfer strip we resolve the fifth-order spectrum $g_W=-\frac{1}{2}t^4+\cos(\pi/(W+1))t^5+O_W(t^6)$. Independent checks confront published Ising, $\mathrm{SU}(3)$, and $31$-qubit benchmarks.
+\end{abstract}
+
+\section{Introduction and main theorems}\label{sec:intro}
+
+The strong-coupling expansion of lattice gauge Wilson expectations is classical: finite-lattice recursions in three-dimensional $\Z_2$ gauge theory reach order $34$~\cite{Ari93}, and low-temperature dual Ising surface-tension expansions reach $u^9$~\cite{HP92}. Rigorous probabilistic confinement arguments include center-charged area laws~\cite{Cha21}, rank-uniform $\mathrm{U}(N)$ area laws~\cite{CNS25}, all-coupling three-dimensional $\mathrm{U}(1)$ bounds~\cite{Tom26}, codimension-two Potts transitions and correlation identities~\cite{DS24,DS26}, cluster expansions at large $\beta$~\cite{FV23}, and recent current-expansion bounds for Ising gauge theory~\cite{FV25}. In parallel, rigorous interface theory has analyzed entropic repulsion above a hard floor~\cite{GL24}, logarithmic delocalization~\cite{CGL25}, surface-induced finite-size scaling~\cite{BK95}, two-dimensional interface pinning~\cite{PV97}, apparent wetting~\cite{WAI16}, and critical prewetting~\cite{IOSV21}.
+
+Yet none of these results supplies a shape- and volume-uniform two-sided bound on the logarithm of a finite rectangular Ising Wilson loop down to the complete sixth- and eighth-order local corrections under arbitrary height-independent spatial disorder, nor resolves how finite transverse slab depths break commutativity between Taylor expansion and the thermodynamic area limit. The core difficulty is twofold: vacuum cube normalization already enters extensively at degree six, and in an asymmetric slab a macroscopic sheet translation pays a boundary perimeter while harvesting an extensive eighth-order gain from restored double-step directions.
+
+\subsection{Stratified Ising gauge setup}\label{sec:setup}
+
+On a finite rectangular box of the unit cubic lattice in dimension \leavevmode\phantomsection\label{nt:setup}$d\ge 3$, place independent uniform signs $U_e\in\{\pm 1\}$ on geometric edges and reweight by
+\begin{equation}\label{eq:ising_measure}
+\prod_p(1+t_p U_p),\qquad U_p:=\prod_{e\subset\partial p}U_e,\qquad t_p:=\tanh\beta_p\in[0,t],\quad 0<t<1,
+\end{equation}
+counting each geometric plaquette $p$ once and integrating all edges including boundary edges. Write lattice vertices as $(v,h)\in\Z^2\times\Z^{d-2}$ and impose height-independent stratification:
+\begin{itemize}
+\item every horizontal face above base square $x$ carries weight $r_x\in[0,t]$ (with $r_x>0$ on the loop interior);
+\item every mixed face above base edge $e$ parallel to transverse axis $i$ carries weight $s_{e,i}\in[0,t]$;
+\item purely transverse faces carry arbitrary weights in $[0,t]$.
+\end{itemize}
+Let $R$ be a filled $m\times n$ base rectangle of area $A:=mn$ and perimeter $p:=2(m+n)$, situated at transverse height $0$ with at least one unit transverse margin in both senses along every transverse axis (no base margin is required), and define the Wilson loop expectation $W:=\langle\prod_{x\in R}U_{(x,0)}\rangle$ and normalized log ratio $L:=\log(W/\prod_{x\in R}r_x)$. Set \leavevmode\phantomsection\label{nt:qDBK}$q:=2(d-2)$, $D:=2(d-1)$, $B:=D-1=2d-3$, and $K:=25600D$. Indexing signed transverse unit steps by colors $a$ of axis $i(a)$, define for each single square or edge-adjacent pair (domino) $P\subset R$
+\begin{equation}\label{eq:MVJ}
+b_a(P):=\prod_{e\in\partial P}s_{e,i(a)},\qquad
+M:=\sum_{x\in R,\,a}b_a(\{x\}),\qquad
+V:=\sum_{x\in R,\,a}r_x^2 b_a(\{x\}),\qquad
+J:=\sum_{|P|=2,\,a}b_a(P),
+\end{equation}
+where each adjacent pair $P$ is counted once in $J$. For colored patches $j=(P,a)$, declare two distinct patches conflicting ($j\sim k$) if their supports share a square or have the same color and touch along an edge, and put \leavevmode\phantomsection\label{nt:vzj}$v_{\mathrm{p}}:=[1+\min(t,D^3 t^4)]^{-q}$ and $z_j:=b_a(P)\prod_{x\in P}[(1-r_x^2)v_{\mathrm{p}}]$.
+
+\subsection{Main theorems}\label{sec:main_thms}
+
+\begin{theorem}[Stratified sixth-order estimate in every dimension $d\ge 3$]\label{thm:thm1_sixth}
+For $Kt<1$, with \leavevmode\phantomsection\label{nt:Cmf}$C_-:=q(5qD^3+4+150q)$ and $f_{\mathrm{v}}:=(1+Dt^2)^{-5q}/(1+qt^6)$,
+\begin{equation}\label{eq:thm1}
+-C_- A t^8 \;\le\; L-(M+J-V) \;\le\; (1-f_{\mathrm{v}})V + 4A\frac{(Kt)^8}{1-Kt}.
+\end{equation}
+The lower bound holds for all $t<1$, $(1-f_{\mathrm{v}})V\le q^2(5D+1)At^8$, no inverse power of $\min_R r_x$ enters, and~\eqref{eq:thm1} persists in the increasing free-box limit.
+\end{theorem}
+
+\begin{theorem}[All-coupling compatible-patch lower bound]\label{thm:thm2_gas}
+At every allowed coupling $t\in(0,1)$ and any fixed ordering of colored patches (with empty choice having weight $1$),
+\begin{equation}\label{eq:thm2}
+L \;\ge\; \log\sum_{F\ \mathrm{compatible}}\prod_{j\in F}z_j \;\ge\; \sum_j \log\Bigl(1+z_j\prod_{k<j,\,k\sim j}(1+z_k)^{-1}\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Infinite-volume tension and fixed-width strip potential]\label{cor:cor3_tension}
+At homogeneous weight $t$, the free-state string tension \leavevmode\phantomsection\label{nt:sigma}$\sigma:=\lim_{m,n\to\infty}-(mn)^{-1}\log W$ exists without aspect-ratio restriction. For $Kt<1$,
+\[
+\sigma=-\log t-q(t^4+t^6)+\epsilon_{\mathrm{t}},\qquad -q^2(5D+1)t^8-\frac{4(Kt)^8}{1-Kt}\le\epsilon_{\mathrm{t}}\le C_- t^8.
+\]
+The fixed-width strip potential $\lim_{n\to\infty}-(mn)^{-1}\log W$ obeys the identical error bounds with main $t^6$ coefficient multiplied by $(1-1/m)$ (canceling completely at $m=1$).
+\end{corollary}
+
+In \cref{sec:minimal}, projecting an inclusion-minimal filling onto the base with fictitious exterior height-$0$ faces yields vertex-connected marked components whose face-plus-surplus costs sum to $k(S):=|S|-A$.
+
+\begin{lemma}[Classification of components of cost below eight]\label{lem:small_comp}
+Every marked component of an inclusion-minimal filling with cost $k<8$ is the perimeter of a single square ($k=4$) or domino ($k=6$) contained in $R$, carrying exactly one mixed face per perimeter edge along a single transverse unit segment, with constant singleton interior and exterior heights at its two endpoints.
+\end{lemma}
+
+\begin{theorem}[Wider explicit area-law interval]\label{thm:thm5_area}
+For homogeneous couplings in every finite free box containing $R$ and in the infinite free limit, $W\le(Bt)^A$ whenever $Bt\le 1$. Moreover, if $4Bt\le 1$, then with \leavevmode\phantomsection\label{nt:harea}$h_{\mathrm{a}}:=1-\frac{1}{2}qB^3(4t)^4$,
+\begin{equation}\label{eq:thm5}
+W \;\le\; (t/h_{\mathrm{a}})^A.
+\end{equation}
+\end{theorem}
+
+Define the threshold $\rho_d$ and root cost $E_d(u)$ for $0<u<\rho_d$ by \leavevmode\phantomsection\label{nt:Ed}$\rho_d:=1/(10B)$ and $E_d(u):=(10Bu)^8/4$ for $d\ge 4$, while for $d=3$ set $\rho_3:=1/36$ and
+\begin{equation}\label{eq:E3_def}
+E_3(u):=953u^8+\sum_{j=5}^9 c_{2j}u^{2j},\qquad c_{18}:=36^{18}/25600,
+\end{equation}
+with exact rational-recurrence integers
+\[
+(c_{10},c_{12},c_{14},c_{16})=(3792199680,\,3519033901056,\,2941182511054848,\,2328045458784841728).
+\]
+
+\begin{theorem}[Transverse-circuit majorant through $t<1/36$]\label{thm:thm6_circuit}
+Under the hypotheses of \cref{thm:thm1_sixth}, the upper bound in~\eqref{eq:thm1} holds on the full interval $0<t<\rho_d$ with $4A(Kt)^8/(1-Kt)$ replaced by $(m+1)(n+1)E_d(t)$ (and root density $1$ in the infinite limit, $1+1/m$ on a strip). In $d=3$, the two-sided error relative to the sixth-order bulk term $2t^6$ stays strictly below $1$ through $t=0.004752884$ (crossing $1$ in $(0.004752884,0.004752885)$).
+\end{theorem}
+
+Now restrict to $d=3$ with lower and upper transverse depths $a_{\mathrm{d}},c_{\mathrm{d}}\ge 1$ ($H_{\mathrm{d}}:=a_{\mathrm{d}}+c_{\mathrm{d}}$). Write \leavevmode\phantomsection\label{nt:Qd0}$d_0:=\1_{a_{\mathrm{d}}\ge 2}+\1_{c_{\mathrm{d}}\ge 2}\in\{0,1,2\}$ for the number of double-step directions available from height $0$, and $d_*:=\min(2,\max(0,H_{\mathrm{d}}-2))$ for the maximum over all interior planes ($d_0<d_*$ occurs if and only if $\min(a_{\mathrm{d}},c_{\mathrm{d}})=1$ and $H_{\mathrm{d}}\ge 4$). Write $b_x:=b_+(\{x\})=b_-(\{x\})$, $\cO$ for the set of interior triomino and $2\times 2$ octagon footprints in $R$, $b(P)$ for the perimeter side product of $P$, and $N_{\mathrm{r}}:=(m+1)(n+1)$. Define the complete degree-eight polynomial
+\begin{equation}\label{eq:Qd_poly}
+\begin{aligned}
+Q(j)&:=2\sum_{x\in R}(1-r_x^2)b_x+2\sum_{|P|=2}b(P)+2\sum_{P\in\cO}b(P)\\
+&\quad+2\sum_{\mathrm{cross}\,(x,y)}r_y^2 b(\{x,y\})+(j-2)\sum_{x\in R}b_x^2-2\sum_{\{x,y\}\in E(R)}b_x b_y,
+\end{aligned}
+\end{equation}
+where the crossing sum runs over adjacent pairs with $x\in R$ and available exterior neighbor $y\notin R$, and put $U(u):=2300000u^{10}+\sum_{j=5}^9 c_{2j}u^{2j}$ and $\cE(u):=80000At^{10}+N_{\mathrm{r}}U(u)$.
+
+\begin{theorem}[Eighth-order slab law and asymmetric-slab noncommutativity]\label{thm:thm7_slab}
+\leavevmode
+\begin{enumerate}
+\item For every finite three-dimensional free box and $0<t<1/36$,
+\begin{equation}\label{eq:thm7_env}
+Q(d_0)-80000At^{10} \;\le\; L \;\le\; Q(d_*)+\cE(t).
+\end{equation}
+Hence the complete degree-eight correction holds uniformly to $O(At^{10})$ whenever $d_0=d_*$ (i.e.\ both depths $\ge 2$ or $H_{\mathrm{d}}\le 3$), yielding the bulk tension $\sigma=-\log t-2t^4-2t^6-10t^8+\epsilon_8$ with $|\epsilon_8|\le 80000t^{10}+U(t)$ (matching~\cite[eq.~(51)]{HP92} with $u=t^2$, relative error $<1$ through $t=5.133548\times 10^{-5}$). For every fixed finite box, the exact Taylor polynomial through degree $8$ is $Q(d_0)$.
+\item If $\min(a_{\mathrm{d}},c_{\mathrm{d}})=1$, $H_{\mathrm{d}}\ge 4$, and all weights equal $t<1/40$, then
+\begin{equation}\label{eq:thm8_cross}
+[At^8-p\log(1/t)]_+-80000At^{10} \;\le\; L-Q(1) \;\le\; [At^8-p\log(1/(40t))]_++\cE(1.001t)+N_{\mathrm{r}}t^{10},
+\end{equation}
+so along every sequence with $t\downarrow 0$, $(L-Q(1))/(At^8)=[1-p\log(1/t)/(At^8)]_++o(1)$ uniformly in box size, showing that the $t\downarrow 0$ and $A\to\infty$ limits fail to commute (square crossover $n\sim 4t^{-8}\log(1/t)$).
+\end{enumerate}
+\end{theorem}
+
+Keep $d=3$, $\min(a_{\mathrm{d}},c_{\mathrm{d}})=1$, $H_{\mathrm{d}}\ge 4$, $0<t<1/40$, available base cells $\Lambda$, $\ell:=\log(1/t)$, and $B_R:=\sum_{x\in R}b_x^2$. For any $\cD\subseteq\Lambda$ (counting $\partial \cD$ in the whole plane $\Z^2$), define the weighted cut score \leavevmode\phantomsection\label{nt:Phi_lam}
+\begin{equation}\label{eq:var_cut}
+G_{\mathrm{v}}(\cD):=\sum_{x\in \cD\cap R}b_x^2,\quad
+P_{\mathrm{v}}(\cD):=|\partial \cD|+2|\cD\setminus R|,\quad
+C_{\mathrm{v}}(\cD):=\sum_{e\in\partial \cD}\log(1/s_e)+2\sum_{y\in \cD\setminus R}\log(1/r_y),
+\end{equation}
+and $\Phi_\lambda:=\max_{\cD\subseteq\Lambda}\{G_{\mathrm{v}}(\cD)-C_{\mathrm{v}}(\cD)+\lambda P_{\mathrm{v}}(\cD)\}$ ($\Phi:=\Phi_0$, solvable as a finite $s$-$t$ min-cut).
+
+\begin{theorem}[Weighted variational min-cut law and sharp error order]\label{thm:thm8_var}
+Uniformly across all boxes and weights of \cref{sec:setup} with $0<t<1/40$,
+\begin{equation}\label{eq:thm9_var}
+\Phi_{-200t^4}-80000At^{10} \;\le\; L-Q(1) \;\le\; \Phi_{\log 40}+\cE(1.001t)+N_{\mathrm{r}}t^{10},
+\end{equation}
+implying $-200t^4 B_R/\ell-80000At^{10}\le L-Q(1)-\Phi\le(\log 40)B_R/\ell+\cE(1.001t)+N_{\mathrm{r}}t^{10}$. Both structural features are sharp: (i) restricting $\cD\subseteq R$ inside a larger box incurs an $O(At^8)$ error (limiting deficit $1/2$ even for strictly positive weights); (ii) boundary entropy in a staircase corner forces $\liminf(\ell/(At^8))(L-Q(1)-\Phi)\ge(\log 2)/16$, proving the uniform error order $At^8/\ell$ cannot be improved.
+\end{theorem}
+
+Now specialize to the periodic four-layer slab with depths $(1,3)$, even $n\ge 4$, $R=[1,n]^2$ extended by exterior column $i=0$, isolated-hole set \leavevmode\phantomsection\label{nt:gridFT}$F_{\mathrm{h}}:=\{(i,j)\in R:i,j\in\{2,4,\ldots,n-2\}\}$ ($f_{\mathrm{h}}:=|F_{\mathrm{h}}|=(n/2-1)^2$), and connected complement $T_{\mathrm{g}}:=\Lambda\setminus F_{\mathrm{h}}$. All horizontal weights and mixed edges touching $F_{\mathrm{h}}$ or the outer frame equal $t$. First set $s_e=0$ on every internal edge between two cells of $T_{\mathrm{g}}$. Coding four-layer cube selections $u\in\{0,\ldots,15\}$ from bottom to top, define $H_i(u):=|u\oplus(2u)\oplus(2i)|$ ($5$-bit Hamming weight), $Z_i(u):=\sum_{v=0}^{15}t^{H_i(v)-i+4|v\oplus u|}$ ($i=0,1$), $\Delta(t):=\log(Z_1(2)/Z_1(0))$, $D_n(t):=f_{\mathrm{h}}\Delta(t)-(6n+2)\ell$, and $L_0:=f_{\mathrm{h}}\log(Z_1(0)/Z_0(0))$.
+
+\begin{theorem}[Solvable zero-side grid and exact logistic profile]\label{thm:thm9_grid}
+For $0<t<1/40$, $|L-L_0-\log(1+e^{D_n(t)})|\le 33t^{4n}$. For all sufficiently large even $n$, $D_n(t_n)=0$ has a unique small root $t_n$ obeying $n=24\ell_n t_n^{-8}(1+2t_n^2+O(t_n^4))$ ($\ell_n:=\log(1/t_n)$). At $t=t_n\exp(v/(48n\ell_n))$, uniformly on compact $v\subset\R$,
+\begin{equation}\label{eq:thm10_prof}
+L-L_0\longrightarrow\log(1+e^v),\qquad \Prob_{\mathrm{src}}(u=2)\longrightarrow(1+e^{-v})^{-1},
+\end{equation}
+and both limits persist if every zero bond is perturbed into $(0,e^{-n^3}]$.
+\end{theorem}
+
+To probe competing-wall transverse wandering in the four-layer periodic slab, fix $W\ge 1$ and assign weight \leavevmode\phantomsection\label{nt:strip5}$r_{\mathrm{p}}:=t^5/(1+t)^2$ to internal horizontal odd-column transitions (hereafter called \emph{strong} bonds) on a periodic strip of $4m$ rows ($2m$ odd-even row pairs). In each odd row place one cut $a\in\{1,\ldots,2W\}$ with $c_a(i):=2\cdot\1_{\{i>a\}}$; in each intervening even row fix columns $1$ and $2W+1$ to $0$ and $2$, sum $q_i\in\{0,2\}$ over interior odd columns $i=3,5,\ldots,2W-1$, and sum all $16$ four-bit cube words at even columns $i=2,4,\ldots,2W$ via $Z_{\mathrm{nb}}(u_1,u_2,u_3,u_4):=\sum_{v=0}^{15}t^{H_1(v)-1+\sum_{k=1}^4|v\oplus u_k|}$. Normalizing against the full exterior wall (where one odd internal cut costs $r_{\mathrm{p}}$ and two full exterior rows cost $t^6$, ratio $r_{\mathrm{p}}/t^6=[t(1+t)^2]^{-1}$) defines the symmetric $2W\times 2W$ two-row transfer matrix
+\begin{equation}\label{eq:Kab_def}
+K_{ab}:=\frac{\sum_q r_{\mathrm{p}}^{\sum_{i\ \mathrm{odd}}(|q_i\oplus c_a(i)|+|q_i\oplus c_b(i)|)}\prod_{i=2,4,\ldots,2W}Z_{\mathrm{nb}}(q_{i-1},q_{i+1},c_a(i),c_b(i))}{t(1+t)^2 Z_1(2)^W},
+\end{equation}
+so the $4m$-row relative partition sum is $\operatorname{tr}(K^{2m})$ and the limiting per-row log ratio is $g_W:=\lim_{m\to\infty}\frac{1}{4m}\log\operatorname{tr}(K^{2m})$.
+
+\begin{proposition}[Restricted periodic-strip fifth-order spectrum]\label{prop:strip5}
+For every fixed $W\ge 1$, the limiting per-row log ratio $g_W$ of the $W$-pair periodic strip~\eqref{eq:Kab_def} obeys
+\begin{equation}\label{eq:prop18_strip}
+g_W=-\frac{1}{2}t^4+\cos\Bigl(\frac{\pi}{W+1}\Bigr)t^5+O_W(t^6).
+\end{equation}
+\end{proposition}
+
+\section{Elementary identities, patch gas, and minimal-surface classification}\label{sec:minimal}
+
+Using $\F_2$ addition on face and edge sets, write \leavevmode\phantomsection\label{nt:Z_w}$w(S):=\prod_{p\in S}t_p$, $Z(B_{\mathrm{e}}):=\sum_{\partial S=B_{\mathrm{e}}}w(S)$, and $Z:=Z(0)$. Independent edge-sign summation gives $\langle\prod_{e\in B_{\mathrm{e}}}U_e\rangle=Z(B_{\mathrm{e}})/Z\in[0,1]$, and requiring any face set $F$ in a vacuum sample costs probability at most $w(F)$ since $Z_{\setminus F}(\partial F)\le Z_{\setminus F}(0)\le Z$. Duplicating spins ($u_e=(U_e+U_e')/2$, $v_e=(U_e-U_e')/2$) gives standard Griffith-type nonnegative covariance and coupling monotonicity: adding edges or nonnegative couplings increases every edge-monomial expectation, and products of expectations lower-bound expectations of products. Because any nonempty closed set in $\Z^d$ has even cardinality (by coordinate two-plane projection) and at least $6$ faces (each of the four edges of one face needs a distinct incident face), greedy odd-edge repair shows that vacuum inclusion odds of an available face $p$ are at most $\min(t,Dt^2,D^3t^4)$ after any prior deletions.
+
+\begin{proof}[Proof of \cref{thm:thm2_gas}]
+Retain only the base $R$, its $q$ roofs at unit transverse offsets $a$, and the joining cube sides; monotonicity lowers $W$. Vacuum configurations are indexed bijectively by roof subsets $T_a\subset R$ (subtracting cube boundaries leaves no top mixed edge and no planar closed face set). Toggling $R$ maps vacua bijectively to loop fillings, yielding $W_{\mathrm{red}}/\prod_R r_x=\E_0\prod_{x\in R}[1+(r_x^{-2}-1)I_x]$, where $I_x$ indicates odd roof count at $x$. Expanding over subsets $H\subset R$, restricting to compatible colored-patch families covering $H$ (disjoint across families because monochromatic connected components recover patches), clearing all roofs above $H$ (probability $\ge v_{\mathrm{p}}^{|H|}$ by sequential deletion), and injectively inserting the chosen roofs toggles sides at factor $\ge\prod b_a(P)$ while gaining $r_x^2(r_x^{-2}-1)=1-r_x^2$ per site, establishing the first inequality in~\eqref{eq:thm2}. Adding patch $j$ sequentially multiplies the partial sum by $1+z_j\Prob(\text{earlier neighbors absent})$, and adding any conflicting neighbor subset multiplies configuration weights by at most $\prod_{k<j,k\sim j}(1+z_k)$, giving the second inequality.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:small_comp}]
+Every filling contains an inclusion-minimal filling $S$ (discarding closed subsets), whose complement is closed and disjoint from $S$, yielding
+\begin{equation}\label{eq:min_upper}
+W \;\le\; \sum_{S\ \mathrm{minimal}} w(S)\,\frac{Z_{\setminus S}(0)}{Z}.
+\end{equation}
+Projected base parity forces $H_x$ (actual horizontal heights above $x$) to satisfy $h_x:=|H_x|-\1_{x\in R}\in 2\Z_{\ge 0}$, with excess $k(S)=|S|-A=\#\{\text{nonhorizontal faces}\}+\sum_x h_x$ and $w(S)/\prod_R r_x\le t^{k(S)}$. Putting $G_x:=H_x\triangle\{0\}$ off $R$ and $G_x:=H_x$ on $R$ (always odd cardinality), let $B_e$ be the transverse $1$-chain of mixed faces over base edge $e$ and $C_v$ the transverse $2$-chain over base vertex $v$; edge parity gives
+\begin{equation}\label{eq:parity_eq}
+G_x\triangle G_y=\partial B_e\quad(e=x\cap y),\qquad \bigtriangleup_{e\ni v}B_e=\partial C_v.
+\end{equation}
+Mark every edge with $B_e\neq 0$ and all four edges of every cell with $h_x>0$, and take vertex-connected components (every nonempty $C_v$ touches a marked edge by minimality, and every component meets the closed rectangle $\overline{R}$ by tracing a face path to the loop). Restricting $B,C$ to one component of cost $k<8$, each height $u$ carries an even base graph $\partial B_e\ni u$, bounding a unique finite planar set $X_u$ with $\triangle_u X_u=\varnothing$. Nonhorizontal count is even, pure-surplus components cost $\ge 8$ (interior surplus propagates size $\ge 3$ to all neighbors, costing $\ge 10$; exterior surplus propagates across $\ge 3$ exterior neighbors, costing $\ge 8$), and $0<\sum_u|\partial X_u|\le 2\sum_e|B_e|\le 12$. Since minimum planar perimeter is $4$, exactly two heights carry a common nonempty $X_u$ of perimeter $4$ (one square) or $6$ (one domino). Each perimeter edge must join those two heights by an odd-length path; budget $\le 6$ forces a single common transverse unit segment and $C_v=0$. Any excess $h_x=2$ forces a square perimeter with $x$ central, constant outside singleton height around the corners, and both endpoint horizontal faces present, creating a full closed cube and contradicting minimality. Hence $h_x=0$ throughout, and an exterior cell inside $X_u$ would force both endpoint singletons to equal $0$, impossible; thus $X_u\subset R$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thm1_sixth,cor:cor3_tension}]
+For the lower bound of~\eqref{eq:thm1}, apply \cref{thm:thm2_gas} using $1-v_{\mathrm{p}}\le qD^3t^4$, $\log(1+u)\ge u/(1+u)$, and the fact that each patch conflicts with at most $10\cdot 5q$ patches (total loss $\le C_-At^8$). For the upper bound, first assume transverse margin away from box ends so each horizontal face $p_x$ over $x\in R$ has all $q$ incident cubes. Deleting one chosen $p_x$ per $x\in R$ sequentially finds all $5q$ remaining faces of its $q$ cubes absent with probability $\ge(1+Dt^2)^{-5q}$, giving conditional inclusion odds $\ge(1+Dt^2)^{-5q}r_x^2\sum_a b_a(\{x\})$ and hence $Z_{\setminus S}(0)/Z\le e^{-f_{\mathrm{v}}V}$. Flattening all \cref{lem:small_comp} components preserves minimality and contributes at most $\exp(M+J)$, while the remaining marked components are bounded by \cref{thm:thm6_circuit} below (with $E_d(1/K)\le K^8$). Transverse exhaustion $[-N,N]^{d-2}$ removes the end-margin proviso because any minimal filling reaching height $\pm N$ pays at least $(t/u)^N\to 0$ at fixed $R$. Subadditivity of $F(m,n):=-\log W$ under rectangular tiling gives existence of $\sigma$ and the fixed-width strip potential in \cref{cor:cor3_tension}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_finite_order_and_area_rates.pdf}
+\caption{\textbf{(a)} Exact $120$-digit ARB integer row-transfer residuals $|c_6(t)-c_6(0)|/t^2$ for four geometries confirming \cref{thm:thm1_sixth,thm:thm6_circuit} ($<2.3\times 10^{-24}$ at $t=10^{-12}$). \textbf{(b)} Exact $2\times 4\times 4$ area rate $-\log W/A$ sandwiched between the flat upper rate $-\log t$ and the \cref{thm:thm5_area} lower rates $-\log(3t)$ and $-\log(t/h_{\mathrm{a}})$.}
+\label{fig:area_rates}
+\end{figure}
+
+\section{Transverse circuits and the wider area-law interval}\label{sec:circuits}
+
+\begin{proof}[Proof of \cref{thm:thm5_area}]
+Starting from $\varnothing$ in~\eqref{eq:min_upper} (dropping $Z_{\setminus S}(0)/Z\le 1$), deterministically pick the first physical edge with wrong parity and insert the first unused incident face of the minimal target $S$. Branching fractions summing to $\le 1$ at every step make leaves sum to $\le 1$. Any non-source wrong edge already meets a used face (at most $B$ choices, fraction $1/B$); a virgin source edge has at most $D$ choices (fraction $1/D$), bounding $W\le(D/B)^p(Bt)^A$ on every box. Passing to large boxes via subadditive rectangular tiling eliminates the boundary factor $(D/B)^p$ and proves $W\le(Bt)^A$ in the infinite free limit; Griffiths coupling monotonicity (dropping plaquettes outside a finite box lowers $W$) then yields $W\le(Bt)^A$ directly in every finite free box. For~\eqref{eq:thm5}, always repair wrong transverse edges first (fraction $1/B$); at a base-parallel edge give each of the $\le q$ mixed choices fraction $\eta_{\mathrm{a}}=\frac{1}{2}B^3(4t)^4$ and split $h_{\mathrm{a}}=1-q\eta_{\mathrm{a}}>1/2$ across horizontal candidates. Each mixed opening launches a transverse-parity group of $\ge 4$ nonhorizontal faces (paying $\le t^4 B^3\le 2\eta_{\mathrm{a}}4^{-4}$), and each horizontal step pays $t/h_{\mathrm{a}}$, yielding $W\le(t/h_{\mathrm{a}})^A$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thm6_circuit}]
+It suffices to prove the root-product bound $\sum_{S\ \mathrm{minimal}}u^{k(S)}\le\exp\{qAu^4+2qAu^6+N_{\mathrm{r}}E_d(u)\}$ for $0<u<\rho_d$. Partition the nonhorizontal faces of a flattened minimal filling into inclusion-minimal nonempty sets with even parity on all transverse edges (\emph{circuits}); each circuit has even size $p\ge 4$, projects to a connected even base multigraph of $\le p$ vertices, and in $d=3$ is a single simple base polygon at one transverse interval. Translating a distinguished opening edge to transverse height $0$ yields at most $qB^{p-1}$ relative circuit descriptions per opening edge (and $2$ senses per simple polygon in $d=3$).
+
+In $d=3$, separate two special component classes:
+\begin{enumerate}
+\item \emph{Zero-surplus components ($h_x=0$ throughout):} Every neighboring $G_x$ is a singleton $\{z_x\}$, and signed height differences decompose into edge-disjoint oriented simple polygons whose total length equals the cost, counted by $2P_{\mathrm{v}}(uT)$ where $P_{\mathrm{v}}(x)=4x^4+12x^6+56x^8+280x^{10}+2\cdot 3^{10}x^{12}/(1-9x^2)$ (exact DFS polygon counts through a fixed vertex). At $u=1/8,T=1.0021$, $2P_{\mathrm{v}}(uT)\le T-1$, yielding cost-$\ge 8$ sum $\le 929u^8$ per root.
+\item \emph{Surplus with a single length-$4$ or $6$ circuit:} Exterior ray propagation rules out pure-surplus components and any surplus outside the enclosed square or domino $P$, leaving only a boundary-crossing domino with one exterior cell carrying both endpoint heights $0,\pm 1$ and one interior singleton, contributing at most $24u^8$ per root ($929+24=953$).
+\end{enumerate}
+Every remaining ordinary $d=3$ component has surplus ($h_x\ge 2$) and either $\ge 2$ circuits or one circuit of length $\ge 8$, so its cost is $\ge 10$.
+
+To decode actual physical heights across all ordinary components globally (with total nonhorizontal faces $l$, $g$ circuits, and surplus $s=\sum h_x$), store ordered relative circuit lists per projected opening edge and $h_x/2$ surplus tokens per cell, plus two deterministic auxiliary bitstrings: (i) $g$ opening bits among $\le 3g+s$ pending-edge steps ($\le(27/4)^g(3/2)^s$ words), and (ii) $\le\lfloor l/2+3s/2\rfloor$ horizontal-side choice bits resolving each undecided finite region ($\le l/2$ regions bounded by projected ordinary mixed edges) or newly inserted surplus face ($\le 3s/2$). Multiplying gives at most $(27/4)^g(3/2)^s 2^{l/2+3s/2}$ height decodings, absorbed into circuit weights $(27/4)(\sqrt{2}u)^p$ and token weight $18u^2$.
+
+Grouping circuits opening at one edge into bundles, the rooted-tree majorant test is $R_0<1$ and $72u^2T^4+E_0/(1-R_0)^2\le T-1$ ($E_0=2x\,\partial_x R_0$). For $d\ge 4$ at $u=1/(10B),T=5/4$, $R_0=\frac{27}{4}x^4/(1-x^2)<0.007$ and the left side is $<0.127<1/4$, yielding $E_d(u)=(10Bu)^8/4$. For $d=3$, marking length-$4,6$ circuits by $y$ and longer circuits by $y^2$ at $u=1/36,y=80,T=5/4$ gives $R_0<0.013$ and left side $<0.242<1/4$, bounding degrees $\ge 18$ by $(36u)^{18}/25600$, while eight exact rational iterations $T_{i+1}=1+72zu^2T_i^4+E_0\sum_{j=0}^3(j+1)R_0^j\pmod{u^{17}}$ (capping $y\le 2,z\le 1$) produce the exact integers $c_{10},\ldots,c_{16}$ in~\eqref{eq:E3_def}. Multiplying $1+E_d(u)\le\exp(E_d(u))$ over the $N_{\mathrm{r}}$ possible roots completes the proof.
+\end{proof}
+
+\section{Eighth-order slabs and the asymmetric-slab crossover}\label{sec:slab}
+
+\begin{proof}[Proof of \cref{thm:thm7_slab}]
+\emph{Part 1 (Cost-eight classification and uniform envelope).} In $d=3$, any marked component of cost $\le 8$ is either a crossing domino (cost $8$, weight $r_y^2 b(\{x,y\})$ per sign), a single square or domino, a simple octagon enclosing a triomino or $2\times 2$ square ($P\in\cO$), or two touching oriented squares: identical squares with equal orientation (double jump, weight $b_x^2$), edge-adjacent squares with opposite orientations, or corner-touching squares with independent signs. Flattening all components of cost $\le 8$ preserves minimality and recovers the filling injectively.
+
+Define the lower finite object gas (unit steps, interior dominos, $\cO$, available double steps, and crossing dominos) with disjoint footprints and no nonmonomer adjacency (allowing opposite unit steps on adjacent sites), and the upper gas retaining only unit-step conflicts. Adding unit steps first and nonmonomers second ($\le 28A$ nonmonomers, $\le 64$ objects per cell, $\le 1280$ conflicts per footprint) gives
+\begin{equation}\label{eq:finite_gas}
+\Bigl|\log Z_g-\sum_i z_i+\frac{1}{2}\sum_{i\in I_{\mathrm{u}}}z_i^2+\sum_{\{i,j\}\subset I_{\mathrm{u}},\,i\sim j}z_iz_j\Bigr|\le 37000At^{10}.
+\end{equation}
+In $d=3$, a nonempty closed surface of $\ge 2$ cubes has $\ge 10$ faces (two projections have $\ge 2$ cells), so vacuum face inclusion odds are at most the incident unit-cube sum plus $3^9t^{10}\le 3t^6$ for $t<1/36$. For the lower side of~\eqref{eq:thm7_env}, toggle the flat sheet by a lower gas configuration with $d_0$ double directions and delete the $A$ flat faces (cost $\le V+3^9At^{10}$) plus a $\pm 2$-height collar of $\le 105$ faces around each moved cell and its four neighbors (cost $\le 315t^6$ per moved cell, total gas shift $\le 2600At^{10}$), ensuring disjoint unambiguous decoding and yielding $L\ge Q(d_0)-80000At^{10}$.
+
+For the upper side, fix a flattened minimal background $S_0$ (all components of cost $\ge 10$) and pick one height $z_x$ per $x\in R$, preferring $0$. Deleting one horizontal face per $x\in R$ gives $\log(Z_{\setminus S}(0)/Z)\le -V+64At^{12}+\sum_{x\in E_{\mathrm{end}}}r_x^2 b_x+2t^6|D'|$, where $E_{\mathrm{end}}$ is the set of cells at a box end plane. At any end cell, losing one unit-step direction saves at most $(5.5t^4+t^4+t^2)b_x<b_x$, so end refunds are strictly absorbed site-by-site. Putting $D_0:=\{x\in\Z^2:0\notin G_x(S_0)\}$, we obtain
+\begin{equation}\label{eq:bg_master}
+e^L \;\le\; e^{Q(d_0)+80000At^{10}}\sum_{S_0}w_{\mathrm{norm}}(S_0)\exp\Bigl((d_*-d_0)\sum_{x\in D_0\cap R}b_x^2\Bigr),
+\end{equation}
+where the unweighted sum over $S_0$ at $u<1/36$ is at most $\exp(N_{\mathrm{r}}U(u))$ (since cost-$\ge 10$ signed polygons contribute $\le 0.0021(8u)^{10}<2300000u^{10}$ per root). Bounding the extra exponent by $(d_*-d_0)\sum_R b_x^2$ gives~\eqref{eq:thm7_env}; at fixed box size, nonflat backgrounds contribute $O_{m,n}(t^{10})$, fixing the exact degree-$8$ Taylor polynomial to $Q(d_0)$.
+
+\emph{Part 2 (Asymmetric-slab crossover).} When $\min(a_{\mathrm{d}},c_{\mathrm{d}})=1$, $H_{\mathrm{d}}\ge 4$, and all weights equal $t<1/40$, decompose the even graph $\partial D_0$ into edge-disjoint simple polygons. Each component of cost $k$ encloses area at most $\min(k^2/16,Ak/p)$ inside $R$. Small components ($k\le 128/t$) have extra gain $\le 8t^7 k$, absorbed into $1.001t$; large components (total cost $K'$) satisfy $t^{K'}\exp\{At^8\min(1,K'/p)\}\le 40^{-K'}\exp\{[At^8-p\log(1/(40t))]_+\}$, and their root tail at $1/40$ is $\le(1/4+0.0021)(36/40)^{128/t}\le t^{10}$, giving the upper bound of~\eqref{eq:thm8_cross}. For the lower bound, shift the loop by one layer toward the deeper side via the $p$-plaquette vertical curtain: positive covariance gives $W_{\mathrm{orig}}\ge t^p W_{\mathrm{moved}}$, where the moved loop has both depths $\ge 2$ and obeys~\eqref{eq:thm7_env} with $Q(2)=Q(1)+At^8$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_circuit_bounds_and_slab_crossover.pdf}
+\caption{\textbf{(a)} Certified sixth-order (\cref{thm:thm6_circuit}, crossing $1$ at $t_6\simeq 4.753\times 10^{-3}$) and eighth-order (\cref{thm:thm7_slab}, crossing $1$ at $t_8\simeq 5.134\times 10^{-5}$) relative remainder bounds in $d=3$. \textbf{(b)} $260$-digit ARB crossover brackets~\eqref{eq:thm8_cross} at depths $(1,3)$ converging onto $[1-1/s]_+$ as $t\downarrow 0$.}
+\label{fig:crossover}
+\end{figure}
+
+\section{Weighted variational cut law and solvable disordered grid}\label{sec:var_grid}
+
+\begin{proof}[Proof of \cref{thm:thm8_var}]
+\emph{Lower bound.} Fix a finite-price $\cD\subseteq\Lambda$, toggle the flat sheet by the height-$[0,1]$ cubes above $\cD$ (weight $e^{-C_{\mathrm{v}}(\cD)}$), and run the \cref{sec:slab} lower gas with $1+\1_{\cD}(x)$ double directions after removing all footprints meeting $\cD\setminus R$ or incident to $\partial \cD$ ($\le 128P_{\mathrm{v}}(\cD)$ removed objects, cost $\le 128P_{\mathrm{v}}(\cD)t^4$). Deleting reference faces on $R$ ($V+3^9At^{10}$), extra reference faces ($\le 3t^6 P_{\mathrm{v}}(\cD)$), and moved-cell collars yields $L\ge Q(1)+G_{\mathrm{v}}(\cD)-C_{\mathrm{v}}(\cD)-200t^4 P_{\mathrm{v}}(\cD)-80000At^{10}$, giving the lower side of~\eqref{eq:thm9_var}.
+
+\emph{Upper bound with exterior run parity.} Retaining exact normalized weights $w_{\mathrm{norm}}(S_0)$ in~\eqref{eq:bg_master}, split $\partial D_0$ by marked components $i$ into even edge sets $F_i=\partial D_i$ ($D_0=\triangle_i D_i$), discard small components ($k_i\le 128/t$, gain $\le 8t^7 k_i$ absorbed into $1.001t$), and put $\cD:=\triangle_{i\,\mathrm{large}}D_i$. Tracing an exterior straight ray from any $y\notin R$ to infinity pairs the entry and exit crossings of every exterior $D_0$-run past $y$ within one connected marked component (every cell of an exterior run carries height $0$ and hence $\ge 2$ horizontal faces, marking all four sides); thus $y\in \cD$ forces $y\in D_0$ with a large surplus component, ensuring $\cD\subseteq\Lambda$ and $P_{\mathrm{v}}(\cD)\le K'$. Using $e^{-C_{\mathrm{v}}(\cD)}t^{K'-P_{\mathrm{v}}(\cD)}\le 40^{-K'}e^{-C_{\mathrm{v}}(\cD)+(\log 40)P_{\mathrm{v}}(\cD)}$ yields the upper side of~\eqref{eq:thm9_var}. To deduce the $B_R/\ell$ bounds, note $P_{\mathrm{v}}(\cD)\le C_{\mathrm{v}}(\cD)/\ell$ since every weight is $\le t$: at an optimizer $\cD$ of $\Phi_\lambda$ with $0<\lambda=\log 40<\ell$, if $C_{\mathrm{v}}(\cD)\le G_{\mathrm{v}}(\cD)$ then $\Phi_\lambda-\Phi\le\lambda P_{\mathrm{v}}(\cD)\le\lambda G_{\mathrm{v}}(\cD)/\ell\le\lambda B_R/\ell$, while if $C_{\mathrm{v}}(\cD)>G_{\mathrm{v}}(\cD)$ then $\Phi_\lambda\le G_{\mathrm{v}}(\cD)-C_{\mathrm{v}}(\cD)(1-\lambda/\ell)<(\lambda/\ell)G_{\mathrm{v}}(\cD)\le\Phi+\lambda B_R/\ell$; similarly for $\lambda=-200t^4<0$, at an optimizer $\cD_0$ of $\Phi\ge 0$ one has $C_{\mathrm{v}}(\cD_0)\le G_{\mathrm{v}}(\cD_0)\le B_R$, so $\Phi_\lambda\ge\Phi+\lambda P_{\mathrm{v}}(\cD_0)\ge\Phi+\lambda B_R/\ell$.
+
+\emph{Sharpness counterexamples.} (i) On $[1,n]^2$ ($n\sim t^{-9}$ even) plus exterior column $i=0$, setting $s_e=0$ inside the comb $T_{\mathrm{c}}$ (all even rows plus column $1$) and on $(1,2)\text{--}(0,2)$ forces any $\cD\subseteq R$ to avoid $T_{\mathrm{c}}$ (score $0$), whereas $R\cup\{(0,2)\}$ scores $n(n-1)t^8/2-(4n+4)\ell$, giving $(L-Q(1))/(At^8)\to 1/2$ (unchanged if zeros become $e^{-n^3}$). (ii) On $R=[1,n]^2$ with $n=\lceil 8\ell/t^8\rceil$, $k=\lfloor n/2\rfloor$, blocking the triangle $i+j\le k+1$ leaves $S=R\setminus T_{\mathrm{tri}}$ with $\Phi=|S|t^8-4n\ell$; every subset $I$ of the $k+1$ diagonal cells $J_0=\{i+j=k+2\}$ preserves $|\partial(S\setminus I)|=4n$ and yields disjoint fillings after deleting the alternative height-$0/1$ face at $J_0$ (cost $\le 3(k+1)t^6$), summing to $L-Q(1)-\Phi\ge(k+1)[\log(1+e^{-t^8})-3t^6]-800nt^4-80000n^2t^{10}$, whose liminf in units $At^8/\ell$ is at least $(\log 2)/16$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thm9_grid}]
+In $d=3$ every closed surface is uniquely the boundary of a cube selection ($4$-bit word per base cell, $0$ off $\Lambda$). Zero internal $T_{\mathrm{g}}$ bonds force a constant word $u\in\{0,\ldots,15\}$ on $T_{\mathrm{g}}$, while each isolated site of $F_{\mathrm{h}}$ sums independently to $Z_i(u)$, giving $L=\log(Y_1/Y_0)$ exactly with
+\begin{equation}\label{eq:Y_exact}
+Y_i=\sum_{u=0}^{15}t^{(n^2-f_{\mathrm{h}})(H_i(u)-i)+nH_0(u)+(4n+2)|u|}Z_i(u)^{f_{\mathrm{h}}}.
+\end{equation}
+Non-ground words ($H_0\ge 2$ in vacuum, $H_1\ge 3$ in source) total $\le 30t^{n^2}$. Ground source words $u\in\{0,1,2,6,14\}$ satisfy $Z_1(6)=Z_1(0)$, $Z_1(14)=Z_1(1)\le Z_1(0)$, and $\Delta(t)=\log(Z_1(2)/Z_1(0))=t^8-2t^{10}+O(t^{12})$ (from exact degree expansions $Z_1(0)=1+2t^4+2t^6+t^8+5t^{10}+\cdots$ and $Z_1(2)=1+2t^4+2t^6+2t^8+3t^{10}+\cdots$). Words $1,6,14$ contribute $\le 3t^{6n+2}$ times word $0$, leaving $1+e^{D_n(t)}$ up to $33t^{4n}$. Strict monotonicity of $D_n$ on $(0,\eta)$ yields the unique root $t_n$ with $n=24\ell_n t_n^{-8}(1+2t_n^2+O(t_n^4))$ and $dD_n/d\log t=(48+o(1))n\ell_n$, proving~\eqref{eq:thm10_prof}. Replacing zero weights by numbers in $(0,e^{-n^3}]$ shifts each normalized sum by at most $2^{4n(n+1)}e^{-n^3+n^2\ell}\to 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_variational_cut_and_exact_grid.pdf}
+\caption{\textbf{(a)} Schematic ($n=8$) of the \cref{thm:thm8_var} exterior detour $(0,2)$ and staircase optional diagonal $J_0$ forcing the $At^8/\ell$ entropy floor. \textbf{(b)} $350$-digit ARB exact $16$-term grid profiles~\eqref{eq:Y_exact} converging onto $\log(1+e^v)$ (\cref{thm:thm9_grid}).}
+\label{fig:var_grid}
+\end{figure}
+
+\section{Restricted periodic-strip fifth-order spectrum}\label{sec:strip5}
+
+\begin{proof}[Proof of \cref{prop:strip5}]
+Write $Z_{\mathrm{nb}}^{(d)}$ for $Z_{\mathrm{nb}}(u_1,u_2,u_3,u_4)$ when $d\in\{0,1,2,3,4\}$ of the four neighbors equal $2$ and $4-d$ equal $0$. Evaluating the $16$-term sum directly on the four lowest-cost words $v\in\{0,2,1,6\}$ (with $H_1(v)-1=0$ for $v\in\{0,1,2,6,14\}$ and $|v\oplus 0|,|v\oplus 2|$ giving the side counts) yields $Z_{\mathrm{nb}}^{(0)}=Z_1(0)=1+2t^4+2t^6+O(t^8)$ and $Z_{\mathrm{nb}}^{(4)}=Z_1(2)=1+2t^4+2t^6+O(t^8)$ (so both unmixed columns equal $Z_1(2)(1+O(t^8))$), $Z_{\mathrm{nb}}^{(1)}=t+t^3+t^5+O(t^7)$ and $Z_{\mathrm{nb}}^{(3)}=t+t^3+t^5+O(t^7)$ (so $Z_{\mathrm{nb}}^{(d)}/t=1+t^2+t^4+O(t^6)$ for $d=1,3$), and $Z_{\mathrm{nb}}^{(2)}=2t^2+2t^6+O(t^8)$ (so $Z_{\mathrm{nb}}^{(2)}/t=2t+2t^5+O(t^7)$).
+
+Group the $2W$ cut positions into $W$ consecutive pairs $(2j-1,2j)$ ($1\le j\le W$). Whenever $a,b$ lie in the same pair $(2j-1,2j)$, the odd-column profiles $c_a(i)$ and $c_b(i)$ agree identically for all odd $i$, and in the even row the unique zero-strong-bond choice sets $q_i=c_a(i)$ on every odd column (any odd-column flip costs at least $r_{\mathrm{p}}^2=O(t^{10})$). At even column $2j$ (where $q_{2j-1}=0$ and $q_{2j+1}=2$), $c_a(2j)=2$ if $a=2j-1$ and $0$ if $a=2j$, so the neighbor count is $d=3$ if $a=b=2j-1$, $d=1$ if $a=b=2j$, and $d=2$ if $\{a,b\}=\{2j-1,2j\}$, while all other $W-1$ even columns are unmixed ($d\in\{0,4\}$) and contribute $Z_1(2)(1+O(t^8))$ each. Dividing by $t(1+t)^2 Z_1(2)^W$ therefore gives, inside each $2\times 2$ diagonal block ($a,b\in\{2j-1,2j\}$),
+\begin{align*}
+K_{2j-1,2j-1},\,K_{2j,2j}&=\frac{1+t^2+t^4+O_W(t^6)}{(1+t)^2(1+2t^4+O(t^6))},\\
+K_{2j-1,2j}=K_{2j,2j-1}&=\frac{2t+2t^5+O_W(t^7)}{(1+t)^2(1+2t^4+O(t^6))},
+\end{align*}
+so every $2\times 2$ diagonal block is symmetric with diagonals equal up to $O_W(t^6)$ and row sums equal up to $O_W(t^6)$:
+\[
+K_{2j-1,2j-1}+K_{2j-1,2j},\;K_{2j,2j-1}+K_{2j,2j}=\frac{(1+t)^2+t^4+2t^5+O_W(t^6)}{(1+t)^2(1+2t^4+O(t^6))}=1-t^4+O_W(t^6),
+\]
+and off-diagonal entry $2t+O(t^2)$.
+
+Next consider $a\in\{2j-1,2j\}$ and $b\in\{2j+1,2j+2\}$ in adjacent pairs ($1\le j\le W-1$). Here $c_a(2j+1)=2\neq 0=c_b(2j+1)$, while $c_a$ and $c_b$ agree on every other odd column ($0$ for $i\le 2j-1$, $2$ for $i\ge 2j+3$). In the intervening even row, fixing $q_i=c_a(i)$ on all odd columns $i\neq 2j+1$ and choosing $q_{2j+1}\in\{0,2\}$ incurs exactly one strong bond $r_{\mathrm{p}}=t^5+O(t^6)$ at odd column $2j+1$ (any further odd-column flip costs at least $r_{\mathrm{p}}^2=O(t^{10})$). At the two flanking even columns $2j$ and $2j+2$, a leading $O(t)$ factor $Z_{\mathrm{nb}}^{(d_{2j})}Z_{\mathrm{nb}}^{(d_{2j+2})}=t+O(t^3)$ arises if and only if one flanking column is unmixed ($d\in\{0,4\}$) and the other has $d\in\{1,3\}$. Checking the four block entries directly: for $(a,b)=(2j,2j+1)$, $q_{2j+1}=0$ gives $(d_{2j},d_{2j+2})=(0,3)$ and $q_{2j+1}=2$ gives $(1,4)$, contributing two equal leading terms $r_{\mathrm{p}}t/[t(1+t)^2]=t^5+O(t^6)$ and hence $K_{2j,2j+1}=2t^5+O(t^6)$; for the remaining three entries $(2j-1,2j+1)$, $(2j-1,2j+2)$, and $(2j,2j+2)$, both choices of $q_{2j+1}$ produce either two mixed columns or a $d=2$ column (weight $O(t^2)$), so those three entries are $O(t^6)$. Every pair separated by $|j-j'|\ge 2$ disagrees on at least two odd columns, incurring $r_{\mathrm{p}}^2=O(t^{10})$ and contributing $O_W(t^6)$.
+
+Decompose $\R^{2W}=V_+\oplus V_-$ into the $W$-dimensional pair-constant subspace $V_+$ spanned by orthonormal pair indicators $e_j=\frac{1}{\sqrt{2}}(\1_{2j-1}+\1_{2j})$ ($1\le j\le W$) and its orthogonal complement $V_-$ spanned by $\frac{1}{\sqrt{2}}(\1_{2j-1}-\1_{2j})$. For adjacent pairs, $\langle e_j,K e_{j+1}\rangle=\frac{1}{2}K_{2j,2j+1}+O(t^6)=t^5+O(t^6)$, so on $V_+$ we have $K|_{V_+}=(1-t^4)I_W+t^5 A_{\mathrm{path}}+O_W(t^6)$, where $A_{\mathrm{path}}$ is the $W\times W$ path adjacency matrix with top eigenvalue $2\cos(\pi/(W+1))$ (attained by the eigenvector $(\sin(j\pi/(W+1)))_{j=1}^W$). On $V_-$, the $2\times 2$ diagonal blocks act as $K_{2j-1,2j-1}-K_{2j-1,2j}=1-4t+O(t^2)$, so $K|_{V_-}\le(1-3t)I_W$ for small $t$, while the $V_+\text{--}V_-$ coupling block has norm $O_W(t^5)$. By Cauchy--Schwarz, for any unit vector $u+v$ ($u\in V_+,v\in V_-$), $2|\langle u,Kv\rangle|\le C_W t^5\|u\|\|v\|\le t\|v\|^2+C_W^2 t^9\|u\|^2$, so the $V_-$ perturbation shifts the top eigenvalue of $K$ by at most $O_W(t^9)$. Hence the top eigenvalue of the symmetric positive matrix $K$ satisfies $\mu_{\max}(K)=1-t^4+2\cos(\pi/(W+1))t^5+O_W(t^6)$. Since $\mu_{\max}(K)^{2m}\le\operatorname{tr}(K^{2m})\le 2W\mu_{\max}(K)^{2m}$ for all $m\ge 1$, taking $(4m)^{-1}\log$ and letting $m\to\infty$ gives $g_W=\frac{1}{2}\log\mu_{\max}(K)=-\frac{1}{2}t^4+\cos(\pi/(W+1))t^5+O_W(t^6)$, proving~\eqref{eq:prop18_strip}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_restricted_strip_spectrum.pdf}
+\caption{\textbf{(a)} $155$-digit ARB restricted-strip fifth-order residuals $(g_W+t^4/2)/t^5$ ($W=1,\ldots,8$) converging to $\cos(\pi/(W+1))$ ($0.939692620786$ at $W=8$, \cref{prop:strip5}). \textbf{(b)} Full $2W$-eigenvalue spectrum of the symmetric two-row transfer matrix $K$ at $W=5,t=10^{-2}$, resolving the $W=5$ pair-constant eigenvalues near $1$ from the orthogonal subspace strictly below $1-3t=0.97$.}
+\label{fig:strip5}
+\end{figure}
+
+\section{Independent verification and primary-source benchmarks}\label{sec:benchmarks}
+
+Every algebraic identity, high-precision ARB evaluation, exact integer transfer, benchmark comparison, and all six figures are reproduced independently from scratch by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (outputs in \texttt{code/\allowbreak verification\_\allowbreak summary.json}, primary inputs in \texttt{data/\allowbreak primary\_\allowbreak benchmarks.json}, summarized in \cref{tab:verify}).
+
+\begin{table}[t]
+\centering
+\caption{Independent verification summary from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} across \cref{thm:thm1_sixth}--\cref{prop:strip5} and primary benchmarks~\cite{CPP02,HP92,AT20,Sat21}.}
+\label{tab:verify}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} @{}}
+\toprule
+Result & Independent check & Certified outcome \\
+\midrule
+\cref{thm:thm1_sixth,lem:small_comp} & Exact $\F_2$ kernel ($5$ boxes incl.\ $4$D $1\times 1\times 2\times 2$); $4$ minimal surplus-$8$ counts & All $15$ exact rational $[t^4,t^6,t^8]$ match; crossing counts $0,6,8,8$ exact \\
+\cref{thm:thm6_circuit,thm:thm7_slab} & DFS polygon counts $P_{\mathrm{v}}$; $c_{10}\text{--}c_{16}$ recurrence; $120$-digit transfer $c_6(t)$; $2\times 2\times 4$ planes & $c_{10}\text{--}c_{16}$ exact; $c_6$ err $<2.3\times 10^{-24}$; $[t^8]L=[-2,+2,-2]$; $3\times 3\times 2$ corner $+2$ \\
+\cref{thm:thm8_var,thm:thm9_grid} & $65{,}536$ $4\times 4$ exterior-parity sets; $2^{13}$ staircase subsets; $350$-digit $16$-term roots & $65{,}536/65{,}536$ pass ($1{,}169$ $4$-comp.); $t_n$ max dev $0.163,0.066,0.030$ ($n=10^{18,42,90}$) \\
+\cref{prop:strip5} & $155$-digit ARB exact Jacobi spectrum of $2W\times 2W$ transfer $K_{ab}$ ($W=1,\ldots,8$) & $W=8$ at $t=10^{-16}$ err $<10^{-11}$; $W=5,t=10^{-2}$ gap $<0.97$ verified \\
+Benchmarks~\cite{CPP02,HP92} & Exact integer Collatz--Wielandt Perron--Frobenius tubes ($4\times\infty\times 4$, $65{,}536$ states) & $\beta=0.73107$: $0.161631$ $(2,2)$ vs $0.175237$ $(1,3)$ (pub.\ $0.0440(3)$); $\beta=0.74603$: $0.141155$ vs $0.154470$ \\
+Benchmarks~\cite{AT20,Sat21} & SU(3) reflection ceiling $-\log\langle P\rangle$; $31$-qubit Sycamore Fig.~1A exact rational check & $a^2\sigma/(-\log\langle P\rangle)\in[0.024,0.266]$; $0.01547791738<\delta_*<0.01547791740$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{3D Ising gauge and spin-interface benchmarks}\label{sec:ising_bench}
+The zero-temperature 3D $\Z_2$ gauge tensions in Caselle, Panero, and Provero~\cite[Table~1, p.~7]{CPP02} sit at $\beta=0.73107$ ($a^2\sigma_0=0.0440(3)$, $t\simeq 0.6237$) and $\beta=0.74603$ ($a^2\sigma_0=0.018943(32)$, $t\simeq 0.6328$), far above our small-$t$ regime. To obtain rigorous upper bounds valid at these couplings, we combine finite-block tiling with exact integer Collatz--Wielandt Perron--Frobenius enclosures: for any positive trial vector $v_i$ of the $m\times H$ row transfer $T_i$, putting $a_i=\min_s(T_i v_i)_s/(v_i)_s$ and $b_i=\max_s(T_i v_i)_s/(v_i)_s$ gives $\sigma\le-\frac{1}{m}\log(a_1/b_0)$ rigorously at the downward-rounded rational coupling $\lfloor 10^8\tanh\beta\rfloor/10^8$ (with cross-section $4\times 4$ using $65{,}536$ states and bracket width $<1.5\times 10^{-8}$). At $\beta=0.73107$ ($0.74603$), the $4\times\infty\times 4$ centered $(2,2)$ ceiling is $0.161631$ ($0.141155$)---lowering the flat ceiling $0.47205$ ($0.45764$) by $66\%$ ($69\%$), yet still $3.67\times$ ($7.45\times$) above the published Monte Carlo value---while moving to the asymmetric $(1,3)$ plane raises the exact ceiling to $0.175237$ ($0.154470$), a resolved gap of $0.013606$ ($0.013315$) (\cref{fig:ising_bench}(a)).
+
+Similarly, matching the $16$ spin-interface couplings $\beta_s\in[0.225,0.240]$ of Hasenbusch and Pinn~\cite[Table~2, p.~26]{HP92} via dual bond weight $t=e^{-2\beta_s}\in[0.6188,0.6376]$ shows that naive degree-$8$ extrapolation of~\eqref{eq:thm7_env} turns unphysically negative ($-0.288$ to $-0.140$), whereas our rigorous $3\times\infty\times 4$ gauge ceiling stays positive ($0.14818$ to $0.19131$, $19.8\times$ down to $3.24\times$ the small-$\beta$ fits, \cref{fig:ising_bench}(b)); finite-size secants $s_l=(F_s(2l)-F_s(l))/(3l^2)$ from~\cite[Tables~6--7]{HP92} quantify fit-range sensitivity ($0.00931\to 0.00752\to 0.00729$ at $\beta_s=0.225$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_ising_lattice_and_plane_benchmarks.pdf}
+\caption{\textbf{(a)} Rigorous infinite-tube Perron--Frobenius ceilings (up to $4\times\infty\times 4$, resolving the $(1,3)$ vs.\ $(2,2)$ plane gap) against Caselle--Panero--Provero~\cite[Table~1]{CPP02}. \textbf{(b)} Rigorous $3\times\infty\times 4$ gauge ceiling and failed naive degree-$8$ extrapolation against Hasenbusch--Pinn~\cite[Table~2]{HP92}.}
+\label{fig:ising_bench}
+\end{figure}
+
+\subsection{Pure $\mathrm{SU}(3)$ reflection ceiling and $31$-qubit Sycamore parity check}\label{sec:su3_hw}
+For pure $3+1$D $\mathrm{SU}(3)$ Yang--Mills theory (no Ising coefficient is transferred to $\mathrm{SU}(3)$), plane reflection positivity yields the independent-plaquette ceiling $\sigma\le-\log\langle P\rangle$ on dyadic rectangles~\cite[eq.~(4.20)]{Bal00}. Confronted against Athenodorou and Teper~\cite[Table~1]{AT20} across $\beta\in[5.6924,6.50]$, $a^2\sigma/(-\log\langle P\rangle)$ falls from $0.2655$ to $0.0240$ while $m_G/\sqrt{\sigma}$ rises from $2.468$ to $3.346$; at $\beta=6.235$ (\cite[Table~3]{AT20}, $L_s=18,26,34$), the string-fit winding inversion $a\sqrt{\sigma}=0.149101,0.150034,0.150581$ lies strictly above the linear estimate and reveals an $E^{++}-T_2^{++}$ sign flip from $-0.0653$ to $+0.0140$ under level alignment at $L_s=18$ (\cref{fig:su3_hw}(a)).
+
+Finally, in the $31$-qubit superconducting toric-code ground state of Satzinger et al.~\cite[Fig.~1A, p.~3]{Sat21}, the $20$ star $Z$-parities $x_v$ on the $4\times 5$ open grid and $12$ plaquette $X$-parities have exact mean $0.9234375$. Testing whether independent biased edge signs $u_e\in[-1,1]$ can reproduce the star grid within uniform tolerance \leavevmode\phantomsection\label{nt:deltastar}$\delta_*:=\min_u\max_v|x_v-\prod_{e\ni v}u_e|$, bipartite checkerboard coloring requires $\prod_{v\ \mathrm{even}}(x_v-\delta)\le\prod_{v\ \mathrm{odd}}\min(1,x_v+\delta)$ (measured products $0.548427$ vs.\ $0.394476$). Exact rational arithmetic proves failure at $\delta=0.01547791738$ (well above $0.005$ two-decimal rounding), while a $31$-edge rational LP witness (denominator $10^{12}$) achieves error $<0.01547791740$, certifying $0.01547791738<\delta_*<0.01547791740$ (\cref{fig:su3_hw}(b)). Because published parities are readout-corrected separately without a joint covariance model, this is a model-diagnostic bound rather than a statistical noise claim.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_su3_plaquette_and_sycamore_hardware.pdf}
+\caption{\textbf{(a)} $\mathrm{SU}(3)$ reflection-positivity ceiling $-\log\langle P\rangle$ versus~\cite[Table~1]{AT20} (inset: $\beta=6.235$ winding string-fit vs.\ linear inversion across $L_s=18,26,34$). \textbf{(b)} $31$-qubit Sycamore~\cite[Fig.~1A]{Sat21} checkerboard star products certifying $0.01547791738<\delta_*<0.01547791740$.}
+\label{fig:su3_hw}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Power-law side weights and full-square competing-wall selection.} Extending the solvable zero-side grid (\cref{thm:thm9_grid}) and restricted periodic strip (\cref{prop:strip5}) to power-law internal bonds $s_e=t^p$ ($p>1$) across the competing-wall threshold $p=5$, including level-dependent corner corrections, fourth-order exterior-fraction selection, and whether the fifth-order periodic-strip gain $\cos(\pi/(W+1))t^5$ persists in the full square, remains open for a companion study.
+\item \emph{Optimal universal error constant in \cref{thm:thm8_var}.} Bridging the gap between the staircase lower bound $(\log 2)/16$ and the upper factor $\log 40$ on the uniform $At^8/\ell$ variational error remains open.
+\item \emph{Non-Abelian finite and continuous groups.} Extending transverse-circuit decoding (\cref{thm:thm6_circuit}) and finite-depth plane-shift crossovers (\cref{thm:thm7_slab}) to $\Z_N$ ($N\ge 3$) and non-Abelian Wilson sheets in $d\ge 3$ remains open.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+The independent verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), machine-readable outputs (\texttt{code/\allowbreak verification\_\allowbreak summary.json}), live-verified citation ledger (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), and verbatim benchmark tables (\texttt{data/\allowbreak primary\_\allowbreak bench\allowbreak marks.json}) are posted at \url{https://github.com/yspennstate/ising-wilson-sheets}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary literature checks. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25 December 2026) re-verified all $18$ arXiv citations via the live arXiv API and the journal record via Crossref, downloaded the four primary benchmark PDFs~\cite{CPP02,HP92,AT20,Sat21} and verified their tables and Fig.~1A verbatim, implemented and executed from scratch the independent exact-rational and \texttt{python-flint} ARB verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared and revised the LaTeX manuscript, proof expositions, and linked notation table across review rounds. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 25 December 2026) reviewed the mathematical arguments, the style, and the figures. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Ari93} H.~Arisue, Strong coupling expansion of string tension for $Z_2$ lattice gauge theory in three dimensions, \emph{Physics Letters B} \textbf{313} (1993), 187--190. \url{https://doi.org/10.1016/0370-2693(93)91210-E}.
+
+\bibitem{AT20} A.~Athenodorou and M.~Teper, The glueball spectrum of SU(3) gauge theory in 3+1 dimension, arXiv:2007.06422v2 (2020).
+
+\bibitem{Bal00} G.~S.~Bali, QCD forces and heavy quark bound states, arXiv:hep-ph/0001312v2 (2000).
+
+\bibitem{BK95} C.~Borgs and R.~Kotecky, Surface Induced Finite-Size Effects for First Order Phase Transitions, arXiv:cond-mat/9501074v3 (1995).
+
+\bibitem{CNS25} S.~Cao, R.~Nissim, and S.~Sheffield, Expanded regimes of area law for lattice Yang-Mills theories, arXiv:2505.16585v3 (2025).
+
+\bibitem{CPP02} M.~Caselle, M.~Panero, and P.~Provero, String effects in Polyakov loop correlators, arXiv:hep-lat/0205008v1 (2002).
+
+\bibitem{Cha21} S.~Chatterjee, A probabilistic mechanism for quark confinement, arXiv:2006.16229v5 (2021).
+
+\bibitem{CGL25} J.~Chen, R.~Gheissari, and E.~Lubetzky, Logarithmic delocalization of low temperature 3D Ising and Potts interfaces above a hard floor, arXiv:2409.06079v2 (2025).
+
+\bibitem{DS24} P.~Duncan and B.~Schweinhart, A Sharp Deconfinement Transition for Potts Lattice Gauge Theory in Codimension Two, arXiv:2308.07534v2 (2024).
+
+\bibitem{DS26} P.~Duncan and B.~Schweinhart, A Topological Formula for Potts Lattice Gauge Theory Correlations, arXiv:2607.02434v2 (2026).
+
+\bibitem{FV23} M.~P.~Forsstr\"om and F.~Viklund, Free energy and quark potential in Ising lattice gauge theory via cluster expansion, arXiv:2304.08286v2 (2023).
+
+\bibitem{FV25} M.~P.~Forsstr\"om and F.~Viklund, Current expansion and couplings for Ising lattice gauge theory, arXiv:2502.19942v2 (2025).
+
+\bibitem{GL24} R.~Gheissari and E.~Lubetzky, Entropic repulsion of 3D Ising interfaces conditioned to stay above a floor, arXiv:2112.05133v3 (2024).
+
+\bibitem{HP92} M.~Hasenbusch and K.~Pinn, Surface Tension, Surface Stiffness, and Surface Width of the 3-dimensional Ising Model on a Cubic Lattice, arXiv:hep-lat/9209013v1 (1992).
+
+\bibitem{IOSV21} D.~Ioffe, S.~Ott, S.~Shlosman, and Y.~Velenik, Critical prewetting in the 2d Ising model, arXiv:2011.11997v2 (2021).
+
+\bibitem{PV97} C.-E.~Pfister and Y.~Velenik, Interface Pinning and Finite-Size Effects in the 2D Ising Model, arXiv:cond-mat/9704018v1 (1997).
+
+\bibitem{Sat21} K.~J.~Satzinger et al.\ ($98$ authors), Realizing topologically ordered states on a quantum processor, arXiv:2104.01180v1 (2021).
+
+\bibitem{Tom26} T.~S.~Tomar, Area law for three-dimensional U(1) lattice gauge theory with the Wilson action at every coupling, arXiv:2611.38488v1 (2026).
+
+\bibitem{WAI16} X.~T.~Wu, D.~B.~Abraham, and J.~O.~Indekeu, Apparent first-order wetting and anomalous scaling in the two-dimensional Ising model, arXiv:1410.8574v2 (2016).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} @{\hspace{8pt}} >{\raggedright\arraybackslash}p{0.11\textwidth} @{\hspace{8pt}} >{\raggedright\arraybackslash}p{0.23\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$d$, $U_e$, $U_p$, $t_p$, $t$, $r_x$, $s_{e,i}$, $s_e$ & Lattice dimension ($\ge 3$), edge signs, plaquette product, face weight $\tanh\beta_p$, upper bound, horizontal and mixed weights ($s_e$ in $d=3$) & \cref{sec:setup} & (\ref*{eq:ising_measure}), \hyperref[nt:setup]{p.~\pageref*{nt:setup}} \\[9pt]
+$R$, $m$, $n$, $A$, $p$, $W$, $L$ & Filled base rectangle, side lengths, area $mn$, perimeter $2(m+n)$, Wilson loop mean (or strip width in \cref{prop:strip5}), and normalized log ratio & \cref{sec:setup} & Def., \hyperref[nt:setup]{p.~\pageref*{nt:setup}} \\[9pt]
+$q$, $D$, $B$, $K$, $b_a(P)$, $M$, $V$, $J$ & Transverse step count $2(d-2)$, $2(d-1)$, $2d-3$, $25600D$, patch side product, monomer/vacuum/domino sums & \cref{sec:setup} & (\ref*{eq:MVJ}), \hyperref[nt:qDBK]{p.~\pageref*{nt:qDBK}} \\[9pt]
+$v_{\mathrm{p}}$, $z_j$ & Roof-deletion factor and colored patch activity & \cref{sec:setup} & Def., \hyperref[nt:vzj]{p.~\pageref*{nt:vzj}} \\[9pt]
+$C_-$, $f_{\mathrm{v}}$ & Degree-eight lower constant and vacuum deletion factor & \cref{sec:main_thms} & (\ref*{eq:thm1}), \hyperref[nt:Cmf]{p.~\pageref*{nt:Cmf}} \\[9pt]
+$\sigma$ & Infinite-volume free-state string tension & \cref{sec:main_thms} & Cor.~\ref*{cor:cor3_tension}, \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}} \\[9pt]
+$h_{\mathrm{a}}$ & Area-law base correction $1-\frac{1}{2}qB^3(4t)^4$ & \cref{sec:main_thms} & (\ref*{eq:thm5}), \hyperref[nt:harea]{p.~\pageref*{nt:harea}} \\[9pt]
+$\rho_d$, $\rho_3$, $E_d(u)$, $E_3(u)$, $c_{2j}$, $c_{18}$ & Circuit convergence cutoff, root majorants, and exact $d=3$ rational recurrence integers & \cref{sec:main_thms} & (\ref*{eq:E3_def}), \hyperref[nt:Ed]{p.~\pageref*{nt:Ed}} \\[9pt]
+$a_{\mathrm{d}}$, $c_{\mathrm{d}}$, $H_{\mathrm{d}}$, $d_0$, $d_*$, $b_x$, $\cO$, $N_{\mathrm{r}}$, $Q(j)$, $U(u)$, $\cE(u)$ & Lower/upper/total $3$D slab depths, height-$0$ and max double-step counts, site weight, octagon shapes, root count $(m+1)(n+1)$, degree-eight polynomial, and tenth-order majorants & \cref{sec:main_thms} & (\ref*{eq:Qd_poly}), \hyperref[nt:Qd0]{p.~\pageref*{nt:Qd0}} \\[9pt]
+$\Lambda$, $\cD$, $\ell$, $B_R$, $G_{\mathrm{v}}$, $P_{\mathrm{v}}$, $C_{\mathrm{v}}$, $\Phi_\lambda$, $\Phi$ & Available base cells, trial cut subset, $\log(1/t)$, $\sum_R b_x^2$, cut reward, extended perimeter, cut price, and weighted variational min-cut optima & \cref{sec:main_thms} & (\ref*{eq:var_cut}), \hyperref[nt:Phi_lam]{p.~\pageref*{nt:Phi_lam}} \\[9pt]
+$F_{\mathrm{h}}$, $f_{\mathrm{h}}$, $T_{\mathrm{g}}$, $H_i(u)$, $Z_i(u)$, $\Delta(t)$, $D_n(t)$, $L_0$, $t_n$, $\ell_n$ & Isolated-hole sites/count, connected complement, $5$-bit horizontal cost, hole partition sum, log ratio, grid discriminant, baseline, critical root, and $\log(1/t_n)$ & \cref{sec:main_thms} & Thm.~\ref*{thm:thm9_grid}, \hyperref[nt:gridFT]{p.~\pageref*{nt:gridFT}} \\[9pt]
+$r_{\mathrm{p}}$, $c_a$, $Z_{\mathrm{nb}}$, $K_{ab}$, $g_W$ & Strong-bond weight $t^5/(1+t)^2$, odd-row cut profile, neighbor cube sum, two-row transfer matrix, and per-row log ratio & \cref{sec:main_thms} & (\ref*{eq:Kab_def}), \hyperref[nt:strip5]{p.~\pageref*{nt:strip5}} \\[9pt]
+$w(S)$, $Z$, $k(S)$, $H_x$, $h_x$, $G_x$, $B_e$, $C_v$, $X_u$, $D_0$ & Face-set weight, partition sum, excess, horizontal heights/surplus, toggled heights, chains, planar set, and shifted background set & \cref{sec:minimal} & (\ref*{eq:parity_eq}), \hyperref[nt:Z_w]{p.~\pageref*{nt:Z_w}} \\[9pt]
+$\delta_*$ & Minimum uniform error of any factorized edge-sign model on the $20$ Sycamore star parities & \cref{sec:su3_hw} & Def., \hyperref[nt:deltastar]{p.~\pageref*{nt:deltastar}} \\
+\end{longtable}}
+
+\end{document}

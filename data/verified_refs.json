@@ -1,0 +1,312 @@
+{
+  "arxiv": [
+    {
+      "id": "2007.06422v2",
+      "title": "The glueball spectrum of SU(3) gauge theory in 3+1 dimension",
+      "authors": [
+        "Andreas Athenodorou",
+        "Michael Teper"
+      ],
+      "author_count": 2,
+      "published": "2020-07-13T14:53:46Z",
+      "updated": "2020-10-20T11:24:13Z"
+    },
+    {
+      "id": "2304.08286v2",
+      "title": "Free energy and quark potential in Ising lattice gauge theory via cluster expansion",
+      "authors": [
+        "Malin Pal\u00f6 Forsstr\u00f6m",
+        "Fredrik Viklund"
+      ],
+      "author_count": 2,
+      "published": "2023-04-17T13:57:22Z",
+      "updated": "2023-07-08T18:35:58Z"
+    },
+    {
+      "id": "2011.11997v2",
+      "title": "Critical prewetting in the 2d Ising model",
+      "authors": [
+        "Dmitry Ioffe",
+        "S\u00e9bastien Ott",
+        "Senya Shlosman",
+        "Yvan Velenik"
+      ],
+      "author_count": 4,
+      "published": "2020-11-24T09:52:30Z",
+      "updated": "2021-07-17T07:51:52Z"
+    },
+    {
+      "id": "hep-lat/9209013v1",
+      "title": "Surface Tension, Surface Stiffness, and Surface Width of the 3-dimensional Ising Model on a Cubic Lattice",
+      "authors": [
+        "Martin Hasenbusch",
+        "Klaus Pinn"
+      ],
+      "author_count": 2,
+      "published": "1992-09-07T10:11:26Z",
+      "updated": "1992-09-07T10:11:26Z"
+    },
+    {
+      "id": "hep-lat/0205008v1",
+      "title": "String effects in Polyakov loop correlators",
+      "authors": [
+        "M. Caselle",
+        "M. Panero",
+        "P. Provero"
+      ],
+      "author_count": 3,
+      "published": "2002-05-07T10:32:41Z",
+      "updated": "2002-05-07T10:32:41Z"
+    },
+    {
+      "id": "2607.02434v2",
+      "title": "A Topological Formula for Potts Lattice Gauge Theory Correlations",
+      "authors": [
+        "Paul Duncan",
+        "Benjamin Schweinhart"
+      ],
+      "author_count": 2,
+      "published": "2026-07-02T17:05:22Z",
+      "updated": "2026-11-05T16:47:53Z"
+    },
+    {
+      "id": "hep-ph/0001312v2",
+      "title": "QCD forces and heavy quark bound states",
+      "authors": [
+        "Gunnar S. Bali"
+      ],
+      "author_count": 1,
+      "published": "2000-01-29T23:10:24Z",
+      "updated": "2000-05-12T09:02:04Z"
+    },
+    {
+      "id": "2502.19942v2",
+      "title": "Current expansion and couplings for Ising lattice gauge theory",
+      "authors": [
+        "Malin P. Forsstr\u00f6m",
+        "Fredrik Viklund"
+      ],
+      "author_count": 2,
+      "published": "2025-02-27T10:12:17Z",
+      "updated": "2025-11-17T12:39:42Z"
+    },
+    {
+      "id": "2505.16585v3",
+      "title": "Expanded regimes of area law for lattice Yang-Mills theories",
+      "authors": [
+        "Sky Cao",
+        "Ron Nissim",
+        "Scott Sheffield"
+      ],
+      "author_count": 3,
+      "published": "2025-05-22T12:20:42Z",
+      "updated": "2025-09-26T22:09:38Z"
+    },
+    {
+      "id": "2006.16229v5",
+      "title": "A probabilistic mechanism for quark confinement",
+      "authors": [
+        "Sourav Chatterjee"
+      ],
+      "author_count": 1,
+      "published": "2020-06-29T17:52:05Z",
+      "updated": "2021-03-26T17:17:50Z"
+    },
+    {
+      "id": "1410.8574v2",
+      "title": "Apparent first-order wetting and anomalous scaling in the two-dimensional Ising model",
+      "authors": [
+        "X. T. Wu",
+        "D. B. Abraham",
+        "J. O. Indekeu"
+      ],
+      "author_count": 3,
+      "published": "2014-10-30T22:09:26Z",
+      "updated": "2016-01-03T09:53:50Z"
+    },
+    {
+      "id": "2308.07534v2",
+      "title": "A Sharp Deconfinement Transition for Potts Lattice Gauge Theory in Codimension Two",
+      "authors": [
+        "Paul Duncan",
+        "Benjamin Schweinhart"
+      ],
+      "author_count": 2,
+      "published": "2023-08-15T02:35:51Z",
+      "updated": "2024-05-03T19:42:35Z"
+    },
+    {
+      "id": "2112.05133v3",
+      "title": "Entropic repulsion of 3D Ising interfaces conditioned to stay above a floor",
+      "authors": [
+        "Reza Gheissari",
+        "Eyal Lubetzky"
+      ],
+      "author_count": 2,
+      "published": "2021-12-09T18:59:21Z",
+      "updated": "2024-09-09T21:05:52Z"
+    },
+    {
+      "id": "2409.06079v2",
+      "title": "Logarithmic delocalization of low temperature 3D Ising and Potts interfaces above a hard floor",
+      "authors": [
+        "Joseph Chen",
+        "Reza Gheissari",
+        "Eyal Lubetzky"
+      ],
+      "author_count": 3,
+      "published": "2024-09-09T21:24:36Z",
+      "updated": "2025-09-04T17:40:51Z"
+    },
+    {
+      "id": "2611.38488v1",
+      "title": "Area law for three-dimensional U(1) lattice gauge theory with the Wilson action at every coupling",
+      "authors": [
+        "Tejasvi Singh Tomar"
+      ],
+      "author_count": 1,
+      "published": "2026-11-28T03:52:22Z",
+      "updated": "2026-11-28T03:52:22Z"
+    },
+    {
+      "id": "cond-mat/9501074v3",
+      "title": "SURFACE INDUCED FINITE-SIZE EFFECTS FOR FIRST ORDER PHASE TRANSITIONS",
+      "authors": [
+        "C. Borgs",
+        "R. Kotecky"
+      ],
+      "author_count": 2,
+      "published": "1995-01-18T02:45:05Z",
+      "updated": "1995-01-20T19:11:20Z"
+    },
+    {
+      "id": "cond-mat/9704018v1",
+      "title": "Interface Pinning and Finite-Size Effects in the 2D Ising Model",
+      "authors": [
+        "C. -E. Pfister",
+        "Y. Velenik"
+      ],
+      "author_count": 2,
+      "published": "1997-04-02T16:37:22Z",
+      "updated": "1997-04-02T16:37:22Z"
+    },
+    {
+      "id": "2104.01180v1",
+      "title": "Realizing topologically ordered states on a quantum processor",
+      "authors": [
+        "K. J. Satzinger",
+        "Y. Liu",
+        "A. Smith",
+        "C. Knapp",
+        "M. Newman",
+        "C. Jones",
+        "Z. Chen",
+        "C. Quintana",
+        "X. Mi",
+        "A. Dunsworth",
+        "C. Gidney",
+        "I. Aleiner",
+        "F. Arute",
+        "K. Arya",
+        "J. Atalaya",
+        "R. Babbush",
+        "J. C. Bardin",
+        "R. Barends",
+        "J. Basso",
+        "A. Bengtsson",
+        "A. Bilmes",
+        "M. Broughton",
+        "B. B. Buckley",
+        "D. A. Buell",
+        "B. Burkett",
+        "N. Bushnell",
+        "B. Chiaro",
+        "R. Collins",
+        "W. Courtney",
+        "S. Demura",
+        "A. R. Derk",
+        "D. Eppens",
+        "C. Erickson",
+        "E. Farhi",
+        "L. Foaro",
+        "A. G. Fowler",
+        "B. Foxen",
+        "M. Giustina",
+        "A. Greene",
+        "J. A. Gross",
+        "M. P. Harrigan",
+        "S. D. Harrington",
+        "J. Hilton",
+        "S. Hong",
+        "T. Huang",
+        "W. J. Huggins",
+        "L. B. Ioffe",
+        "S. V. Isakov",
+        "E. Jeffrey",
+        "Z. Jiang",
+        "D. Kafri",
+        "K. Kechedzhi",
+        "T. Khattar",
+        "S. Kim",
+        "P. V. Klimov",
+        "A. N. Korotkov",
+        "F. Kostritsa",
+        "D. Landhuis",
+        "P. Laptev",
+        "A. Locharla",
+        "E. Lucero",
+        "O. Martin",
+        "J. R. McClean",
+        "M. McEwen",
+        "K. C. Miao",
+        "M. Mohseni",
+        "S. Montazeri",
+        "W. Mruczkiewicz",
+        "J. Mutus",
+        "O. Naaman",
+        "M. Neeley",
+        "C. Neill",
+        "M. Y. Niu",
+        "T. E. O'Brien",
+        "A. Opremcak",
+        "B. Pat\u00f3",
+        "A. Petukhov",
+        "N. C. Rubin",
+        "D. Sank",
+        "V. Shvarts",
+        "D. Strain",
+        "M. Szalay",
+        "B. Villalonga",
+        "T. C. White",
+        "Z. Yao",
+        "P. Yeh",
+        "J. Yoo",
+        "A. Zalcman",
+        "H. Neven",
+        "S. Boixo",
+        "A. Megrant",
+        "Y. Chen",
+        "J. Kelly",
+        "V. Smelyanskiy",
+        "A. Kitaev",
+        "M. Knap",
+        "F. Pollmann",
+        "P. Roushan"
+      ],
+      "author_count": 98,
+      "published": "2021-04-02T18:00:01Z",
+      "updated": "2021-04-02T18:00:01Z"
+    }
+  ],
+  "crossref_arisue": {
+    "doi": "10.1016/0370-2693(93)91210-e",
+    "title": "Strong coupling expansion of string tension for Z2 lattice gauge theory in three dimensions",
+    "authors": [
+      "Hiroaki Arisue"
+    ],
+    "journal": "Physics Letters B",
+    "volume": "313",
+    "page": "187-190",
+    "year": 1993
+  }
+}
