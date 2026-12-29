@@ -1,5 +1,7 @@
 # Finite-Depth Corrections, Variational Plane Shifts, and Restricted-Strip Spectrum for Ising Wilson Sheets
 
+[Paper PDF](tex/main.pdf)
+
 **Zenodo Preprint:** DOI [10.5281/zenodo.25637924](https://doi.org/10.5281/zenodo.25637924) — [Zenodo Record 25637924](https://zenodo.org/record/25637924)
 
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem; work done while in research partnership with Axia / BRAG Research Partnership)
